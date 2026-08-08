@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CI/CD GitOps Demo</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; margin-top: 60px; background:#0f172a; color:#e2e8f0; }
+    button { padding: 10px 20px; margin: 10px; cursor: pointer; }
+    pre { background:#1e293b; padding:15px; display:inline-block; text-align:left; }
+  </style>
+</head>
+<body>
+  <h1>CI/CD + GitOps Demo Frontend</h1>
+  <button onclick="callApi('/api/python/')">Call Python Backend</button>
+  <button onclick="callApi('/api/java/')">Call Java Backend</button>
+  <pre id="output">Response will appear here...</pre>
+  <script>
+    async function callApi(path) {
+      try {
+        const res = await fetch(path);
+        const data = await res.json();
+        document.getElementById('output').textContent = JSON.stringify(data, null, 2);
+      } catch (e) {
+        document.getElementById('output').textContent = 'Error: ' + e;
+      }
+    }
+  </script>
+</body>
+</html>
